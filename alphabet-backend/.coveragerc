@@ -1,0 +1,15 @@
+[run]
+plugins = smart_covdefaults
+parallel = true
+sigterm = true
+source = src/alphabet
+
+[smart_covdefaults]
+allow_defensive_code = True
+
+[paths]
+source =
+	  src/alphabet
+	  */site-packages/alphabet
+	  /app/src/alphabet
+	  */alphabet-backend/src/alphabet

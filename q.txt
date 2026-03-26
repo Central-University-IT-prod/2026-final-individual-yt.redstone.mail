@@ -1,0 +1,75 @@
+ЕЩЁ РАЗ ОЧЕНЬ ХОРОШО ПОДУМАТЬ НАД АЛГОРИТМОМ ВЫДАЧИ:
+- как сделать распределение более равномерным?
+- стоит ли вообще хранить выданные варианты?
+- работает ли оно нормально под большой нагрузкой (в т.ч. конкурентно)?
+вроде доделал
+
+3. Если эксперимент остановлен по соображениям безопасности — возвращает контрольный вариант.
+^^^^^ не реализовано!
+вроде доделал
+
+
+- Guardrails
+    - Audit querying
+    - Infrastructure
+    - Implement batching methods in other contexts
+    - Presentation
+    - Worker entrypoint
+    - Acceptance tests
+- Infra
+    - /health and /ready
+- Notifications
+    - Domain
+        - Entities
+        - DSL AGAIN
+    - Application
+    - Infrastructure
+        - Buffering
+        - Email sender
+        - Telegram bot sender
+    - Presentation
+    - Integrate with other contexts
+    - Acceptance tests
+- Conflicts:
+    - Save conflict metrics
+    - Expose conflict metric query endpoints
+- Insights UI
+    - Querying
+    - Build charts
+    - Connect frontend with IAP
+    - Deploy frontend
+- Infra:
+    - optimise DI (it's so messy now)
+    - Revise logging (add many many logs)
+    - Create internal endpoint instead of cli tool
+    - Add business-metrics to prometheus
+    - Why does request id vanish from logs...
+    - Package dummy iap
+    - Split into integration deployment and real deployment
+    - Collect coverage from docker
+- Docs:
+    - Repository map
+    - Runbook (whatever it means...)
+    - Getting started
+    - Fix mismatches in reference and actual application
+    - ADR009
+    - ADR010
+    - Revise component diagram
+TODO:
+
+- Infra
+    - Get rid of instant notifier so we can use faststream
+- Tests
+    - Unit tests (idk how many and thorough)
+    - Overall integration tests (idk how many and thorough)
+- Docs
+    - Matrix (whatever it means...)
+    - Testing reports (maybe integrate with gitlab?)
+    - Ensure docs are readable from repository
+    - Test and demo data package
+
+Если эксперимент на паузе, то уже принятые решения не выдаются -- норм или нет?
+^^^ решил, что норм
+
+Баг: если событие не прошло валидацию, повторная послыка такого
+же Id считается за дубликат. Норм или нет?
